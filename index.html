@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="ENGWEDU CALEB's final exam profile and website links.">
+    <title>ENGWEDU CALEB | Final Exam</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="container page-shell">
+        <header class="exam-header">
+            <h1>ENGWEDU CALEB <span>—</span> 26/BSE/BU/R/0019 <span>—</span> 26SEM/BU/Exam1962</h1>
+        </header>
+
+        <section class="row g-3 profile-row" aria-label="Student information">
+            <div class="col-lg-5">
+                <div class="photo-column">
+                    <div class="photo-frame">
+                        <img
+                            id="profile-photo"
+                            src="Caleb-trans.png"
+                            alt="ENGWEDU CALEB seated for a portrait"
+                        >
+                    </div>
+                    <div class="row g-2 photo-controls">
+                        <div class="col-6">
+                            <button class="photo-control" id="next-photo" type="button">Next Image</button>
+                        </div>
+                        <div class="col-6">
+                            <button class="photo-control" id="previous-photo" type="button">Previous Image</button>
+                        </div>
+                    </div>
+                    <p class="photo-caption" id="photo-status" aria-live="polite">Portrait 1 of 2</p>
+                </div>
+            </div>
+
+            <div class="col-lg-7">
+                <section class="details-panel h-100" aria-labelledby="details-heading">
+                    <p class="panel-kicker">STUDENT PROFILE</p>
+                    <h2 id="details-heading">Your details</h2>
+                    <dl class="details-list">
+                        <div>
+                            <dt>Name</dt>
+                            <dd>ENGWEDU CALEB</dd>
+                        </div>
+                        <div>
+                            <dt>Registration number</dt>
+                            <dd>26/BSE/BU/R/0019</dd>
+                        </div>
+                        <div>
+                            <dt>Exam pass number</dt>
+                            <dd>26SEM/BU/Exam1962</dd>
+                        </div>
+                        <div>
+                            <dt>Email</dt>
+                            <dd><a href="mailto:engweducaleb@gmail.com">engweducaleb@gmail.com</a></dd>
+                        </div>
+                        <div>
+                            <dt>Phone contact</dt>
+                            <dd>
+                                <a href="tel:+256766687568">+256 766 687 568</a>
+                                <span class="contact-divider">/</span>
+                                <a href="tel:+256761254896">+256 761 254 896</a>
+                            </dd>
+                        </div>
+                        <div>
+                            <dt>GitHub username</dt>
+                            <dd><a href="https://github.com/calebmax-tech" target="_blank" rel="noopener noreferrer">@calebmax-tech</a></dd>
+                        </div>
+                    </dl>
+                </section>
+            </div>
+        </section>
+
+        <section class="row g-3 links-row" aria-label="Website links">
+            <div class="col-lg-6">
+                <section class="links-panel h-100" aria-labelledby="personal-links-heading">
+                    <h2 id="personal-links-heading">Personal Website Links</h2>
+                    <ul class="website-list">
+                        <li><a href="https://calebmax-tech.github.io/Engwedu_caleb-portfolio/" target="_blank" rel="noopener noreferrer">Portfolio <span>GitHub Pages</span></a></li>
+                        <li><a href="https://calebmax-tech.github.io/Caleb-style.css/" target="_blank" rel="noopener noreferrer">Caleb Style <span>GitHub Pages</span></a></li>
+                    </ul>
+                </section>
+            </div>
+            <div class="col-lg-6">
+                <section class="links-panel h-100" aria-labelledby="project-links-heading">
+                    <h2 id="project-links-heading">Organisational / Project Links</h2>
+                    <ul class="website-list">
+                        <li><a href="https://calebmax-tech.github.io/edufold/" target="_blank" rel="noopener noreferrer">Edufold <span>GitHub Pages</span></a></li>
+                        <li><a href="https://calebmax-tech.github.io/califax-website-contact-details/" target="_blank" rel="noopener noreferrer">Califax Contact <span>GitHub Pages</span></a></li>
+                    </ul>
+                </section>
+            </div>
+        </section>
+    </main>
+
+    <footer class="page-footer">
+        <div class="container">Designed by ENGWEDU CALEB <span aria-hidden="true">✦</span></div>
+    </footer>
+
+    <script>
+        const photos = [
+            {
+                src: "Caleb-trans.png",
+                alt: "ENGWEDU CALEB seated for a portrait"
+            },
+            {
+                src: "Crouching man at Bugema University gate.png",
+                alt: "ENGWEDU CALEB at the Bugema University main campus gate"
+            }
+        ];
+        const profilePhoto = document.getElementById("profile-photo");
+        const photoStatus = document.getElementById("photo-status");
+        let currentPhoto = 0;
+
+        function showPhoto(index) {
+            currentPhoto = (index + photos.length) % photos.length;
+            profilePhoto.src = photos[currentPhoto].src;
+            profilePhoto.alt = photos[currentPhoto].alt;
+            photoStatus.textContent = `Portrait ${currentPhoto + 1} of ${photos.length}`;
+        }
+
+        document.getElementById("next-photo").addEventListener("click", () => {
+            showPhoto(currentPhoto + 1);
+        });
+
+        document.getElementById("previous-photo").addEventListener("click", () => {
+            showPhoto(currentPhoto - 1);
+        });
+    </script>
+</body>
+</html>
